@@ -1,0 +1,18 @@
+.hello-dialog { box-sizing: border-box; width: min(460px, calc(100% - 32px)); max-height: calc(100svh - 32px); padding: 32px; border: 1px solid #f6ece433; border-radius: 24px; background: #2c0813; color: #f6ece4; text-align: left; font-family: "Space Grotesk", system-ui, sans-serif; }
+.hello-dialog::backdrop { background: #0a0204cc; backdrop-filter: blur(8px); }
+.hello-dialog h3 { margin: 0 0 24px; font-size: 1.8rem; }
+.hello-dialog form, .hello-dialog label { display: grid; gap: 6px; }
+.hello-dialog form { gap: 16px; }
+.hello-dialog input, .hello-dialog textarea { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #f6ece455; border-radius: 12px; background: #12040a; color: inherit; font: inherit; font-size: 16px; }
+.hello-dialog button[type="submit"] { padding: 14px; border: 0; border-radius: 999px; background: #f6ece4; color: #2c0813; font: inherit; font-weight: 600; cursor: pointer; }
+.hello-close { position: absolute; top: 16px; right: 16px; border: 0; background: none; color: inherit; font-size: 1.8rem; cursor: pointer; }
+.hello-dialog :is(input, textarea, button):focus-visible { outline: 3px solid #e3728c; outline-offset: 2px; }
+
+/* centred, two columns; margin:auto undoes a global margin reset */
+.hello-dialog { position: fixed; inset: 0; margin: auto; width: min(920px, calc(100% - 32px)); height: fit-content; padding: 0; overflow: auto; }
+.hello-dialog[open] { display: grid; grid-template-columns: 1fr 1fr; }
+.hello-scene { min-height: 320px; background: radial-gradient(circle at 50% 60%, #8a2641, #3a0c19); }
+.hello-body { padding: 32px; }
+.hello-close { z-index: 1; }
+.hello-dialog a { color: inherit; }
+@media (max-width: 760px) { .hello-dialog[open] { grid-template-columns: minmax(0, 1fr); } .hello-scene { min-height: 0; height: 190px; } .hello-body { padding: 24px; } }

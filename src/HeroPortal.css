@@ -1,0 +1,10 @@
+.portal { position: relative; background: #12040a; color: #f6ece4; font-family: "Space Grotesk", system-ui, sans-serif; }
+.portal-word, .portal-hint, .portal-ring { display: none; }
+.portal.is-live { height: max(600px, 100svh); overflow: hidden; }
+.is-live .portal-word { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 0.04em; font-size: 24vw; font-weight: 700; line-height: 1; }
+.portal-gap { width: 1.25em; height: 0.74em; }
+.is-live .portal-view { position: relative; z-index: 2; }
+.is-live .portal-ring { display: block; position: absolute; z-index: 3; border: clamp(5px, 1vw, 14px) solid #f6ece4; pointer-events: none; }
+.is-live .portal-hint { display: block; position: absolute; bottom: 32px; width: 100%; margin: 0; text-align: center; }
+/* translate is not included in offsetLeft, so centre the word with layout instead */
+.is-live .portal-word { top: 0; left: 0; translate: none; width: max-content; inset: 0; margin: auto; height: max-content; }

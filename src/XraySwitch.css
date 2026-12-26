@@ -1,0 +1,26 @@
+.xray-switch { position: fixed; z-index: 60; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; padding: 12px 20px; border: 1px solid #f6ece4; border-radius: 999px; background: #12040a; color: #f6ece4; font: 600 0.9rem "Space Grotesk", system-ui, sans-serif; cursor: pointer; }
+.xray-switch i { width: 34px; height: 18px; border-radius: 99px; background: radial-gradient(circle at 9px 9px, #f6ece4 6px, #621529 7px); }
+.xray-switch[aria-checked="true"] i { background: radial-gradient(circle at 25px 9px, #12040a 6px, #5fe6ff 7px); }
+.xray-switch:focus-visible { outline: 3px solid #5fe6ff; outline-offset: 3px; }
+
+/* the wipe */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: xray-wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1); }
+@keyframes xray-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* blueprint view: grid, outlines and component names */
+.xray body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  background-image: linear-gradient(#5fe6ff1f 1px, transparent 1px), linear-gradient(90deg, #5fe6ff1f 1px, transparent 1px);
+  background-size: 40px 40px; }
+.xray :is(.experience-hero, .marquee, .about, .services, .projects, .contact, .work-card, .glass-header) { outline: 2px dashed #5fe6ff; outline-offset: -6px; }
+.xray :is(.experience-hero, .about, .services, .projects, .contact)::before { display: block; width: max-content; margin-bottom: 12px; padding: 4px 10px; background: #5fe6ff; color: #12040a; font: 600 0.8rem ui-monospace, monospace; }
+.xray .experience-hero::before { content: "<HeroExperience /> · Three.js shaders + scroll story"; position: absolute; z-index: 5; top: 100px; left: 20px; }
+.xray .about::before { content: "<About /> · GSAP ScrollTrigger word reveal"; }
+.xray .services::before { content: "<Services /> · staggered scroll entrance"; }
+.xray .projects::before { content: "<Projects /> · CSS sticky stacking cards"; }
+.xray .contact::before { content: "<Contact /> · floating Three.js objects"; }
+
+.xray-note { display: none; }
+.xray .xray-note { display: block; min-height: 300px; padding: 24px; border-radius: 22px; background: #06131a; color: #d7f8ff; }
+.xray .xray-note pre { overflow-x: auto; font: 0.85rem/1.6 ui-monospace, monospace; }
+.xray .work-card:has(.xray-note) > img { display: none; }

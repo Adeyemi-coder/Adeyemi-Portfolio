@@ -1,0 +1,41 @@
+/* Phone tuning. Imported last so it wins over the component styles. */
+html, body { overflow-x: clip; }
+
+@media (max-width: 720px) {
+  section[id], .portal { scroll-margin-top: 110px; }
+
+  /* switch becomes a small button so it covers less */
+  .xray-switch { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 12px; gap: 0; font-size: 0; }
+
+  .portal.is-live .portal-word { font-size: 28vw; }
+
+  .experience-hero .beat { top: 130px; padding: 0 16px; box-sizing: border-box; font-size: 12vw; }
+  .experience-hero .story-actions a:last-child { padding: 13px 22px; border-radius: 999px; background: #12040acc; }
+  .experience-hero .story-actions { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); gap: 16px; }
+
+  .blocks { min-height: 0; padding: 72px 20px; gap: 16px; }
+  .blocks h2 { margin-bottom: 24px; }
+  .blocks-story { min-height: 340px; }
+  .blocks-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+  .blocks-tabs button { flex: none; min-height: 44px; }
+
+  .portfolio section { padding: 72px 20px; }
+  .portfolio h2 { font-size: 13vw; margin-bottom: 36px; }
+  .marquee-track span { font-size: 3rem; padding: 0 14px; }
+  .about-text { font-size: 1.35rem; line-height: 1.5; }
+  .service { gap: 18px; padding: 28px 0; }
+  .about, .contact { min-height: 0; }
+
+  /* compact cards so they stack like on desktop */
+  .portfolio .work-card { margin-bottom: 24px; padding: 14px; border-radius: 24px; }
+  .work-card header { gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+  .work-card header b { font-size: 1.6rem; }
+  .work-card header div { flex: 1; min-width: 0; }
+  .work-card header h3 { font-size: 1.1rem; }
+  .work-card header p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.85rem; }
+  .work-card header a { margin-left: 0; width: 100%; box-sizing: border-box; padding: 10px; text-align: center; }
+  .portfolio .work-card img, .work-art { height: auto; max-height: 34svh; aspect-ratio: 16 / 10; object-position: top; }
+
+  .contact > a { font-size: 1.05rem; overflow-wrap: anywhere; }
+  .socials { flex-wrap: wrap; }
+}
